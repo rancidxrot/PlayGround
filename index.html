@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a17" />
+  <title>Field Notes: Hollowwild</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Field Notes home"><span class="brand-mark">✳</span><span>FIELD<span class="brand-light">NOTES</span></span></a>
+      <div class="header-location"><span class="live-dot"></span><span>HOLLOWWILD PRESERVE</span><span class="slash">/</span><span id="weather">MISTY MORNING</span></div>
+      <div class="header-right"><span class="day-pill">DAY <b id="day-count">01</b></span><button class="icon-button" id="sound-button" aria-label="Toggle sound" title="Sound on/off">♫</button><button class="reset-button" id="reset-button" title="Start a new field trip">↻ <span>NEW RUN</span></button></div>
+    </header>
+    <main>
+      <section class="intro-row">
+        <div><p class="eyebrow">A FIELD GUIDE TO THE UNSEEN</p><h1>The Hollowwild</h1><p class="subhead">Somewhere between the pines and the fog, old stories are still alive.</p></div>
+        <div class="weather-card"><span class="weather-icon">☁</span><div><b>Fog rolling in</b><small>Perfect conditions for sightings</small></div><span class="weather-temp">12°</span></div>
+      </section>
+      <section class="game-layout">
+        <div class="main-column">
+          <div class="explore-card">
+            <div class="scene-topline"><div><span class="section-kicker">CURRENT TRAIL</span><h2>Fernwake Crossing <span class="trail-marker">↗</span></h2></div><div class="trail-stats"><span><i class="tiny-icon">⌖</i> <b id="coords">08, 12</b></span><span class="divider"></span><span><i class="tiny-icon">◷</i> 08:42 AM</span></div></div>
+            <div class="canvas-wrap"><canvas id="world" width="832" height="448" aria-label="Explore the Hollowwild using the arrow keys or WASD"></canvas><div class="scene-label"><span class="scene-dot"></span> FERNWAKE CROSSING <span class="scene-label-sep">·</span> <span id="sightings">3 KNOWN SIGHTINGS</span></div><div id="toast" class="toast" aria-live="polite"></div></div>
+            <div class="explore-controls"><div class="controls-help"><span class="keycap">W</span><span class="keycap-stack"><span class="keycap">↑</span><span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span></span></span><span class="control-copy">to explore <em>·</em> Walk through the tall grass to find cryptids</span></div><div class="touch-pad" aria-label="Movement controls"><button data-dir="up" aria-label="Move up">▲</button><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div><button id="camp-button" class="camp-button"><span>✦</span> REST AT CAMP</button></div>
+          </div>
+          <div class="bottom-grid">
+            <section class="log-card"><div class="card-heading"><div><span class="section-kicker">TRAIL LOG</span><h3>Recent discoveries</h3></div><span class="log-icon">≋</span></div><div id="log-list" class="log-list"></div></section>
+            <section class="tips-card"><span class="tip-spark">✦</span><div><span class="section-kicker">RANGER'S TIP</span><p id="tip-text">Cryptids tire quickly. A gentle capture is easiest when their spirit is low.</p></div><button id="tip-next" aria-label="Next tip">↗</button></section>
+          </div>
+        </div>
+        <aside class="sidebar">
+          <section class="team-card"><div class="card-heading"><div><span class="section-kicker">YOUR COMPANIONS</span><h3>Field team <span id="team-count" class="count-badge">01</span></h3></div><button class="more-button" id="team-info" aria-label="About your field team">···</button></div><div id="team-list" class="team-list"></div><button class="manage-button" id="manage-team">MANAGE FIELD TEAM <span>↗</span></button></section>
+          <section class="satchel-card"><div class="card-heading"><div><span class="section-kicker">PACK INVENTORY</span><h3>Your satchel</h3></div><span class="satchel-mark">◌</span></div><div class="inventory-item"><span class="item-art charm">✧</span><span><b>Willow charms</b><small>For gentle captures</small></span><span class="item-qty" id="charm-count">× 5</span></div><div class="inventory-item"><span class="item-art tonic">✚</span><span><b>Herbal tonic</b><small>Restore 30 spirit</small></span><span class="item-qty" id="tonic-count">× 3</span></div><div class="satchel-note"><span>i</span> Your team recovers at camp.</div></section>
+          <section class="progress-card"><div><span class="section-kicker">FIELD RESEARCH</span><div class="progress-line"><b id="research-count">01</b><span> / 06 sightings</span></div></div><div class="progress-track"><span id="progress-fill"></span></div><p id="research-copy">One curious friend found. Keep exploring.</p></section>
+          <div class="sidebar-foot"><span>FIELD JOURNAL NO. 014</span><span>EST. 1896 <i>✳</i></span></div>
+        </aside>
+      </section>
+      <footer><span>FIELD NOTES <b>—</b> HOLLOWWILD EXPEDITION</span><span>TAKE ONLY MEMORIES. LEAVE ONLY FOOTPRINTS.</span></footer>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <script src="game.js"></script>
+</body>
+</html>
